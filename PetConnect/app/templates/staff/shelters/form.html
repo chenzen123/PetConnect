@@ -1,0 +1,49 @@
+{% extends 'staff/base.html' %} {% block content %}
+<h2>{{ view.title }} Shelter</h2>
+<form method="POST">
+  {% csrf_token %}
+  <label>Name</label><br />
+  <input
+    type="text"
+    name="shelter_name"
+    value="{{ form.shelter_name.value|default_if_none:'' }}"
+    required
+  /><br /><br />
+
+  <label>Location</label><br />
+  <textarea name="location">
+{{ form.location.value|default_if_none:'' }}</textarea
+  ><br /><br />
+
+  <label>Contact Number</label><br />
+  <input
+    type="text"
+    name="contact_number"
+    value="{{ form.contact_number.value|default_if_none:'' }}"
+    required
+  /><br /><br />
+
+  <label>Email</label><br />
+  <input
+    type="email"
+    name="email"
+    value="{{ form.email.value|default_if_none:'' }}"
+    required
+  /><br /><br />
+
+  <label>Operating Hours</label><br />
+  <input
+    type="text"
+    name="operating_hours"
+    value="{{ form.operating_hours.value|default_if_none:'' }}"
+  /><br /><br />
+
+  <label>Description</label><br />
+  <textarea name="description">
+{{ form.description.value|default_if_none:'' }}</textarea
+  ><br /><br />
+
+  <button type="submit">Save</button>
+</form>
+<a href="{% url 'shelter_list' %}">Back to Shelter List</a>
+{% endblock %}

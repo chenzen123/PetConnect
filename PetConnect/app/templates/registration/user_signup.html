@@ -1,0 +1,81 @@
+<h2>User Signup</h2>
+
+<form method="POST" action="">
+  {% csrf_token %}
+
+  <!-- Full Name -->
+  <label for="full_name">Full Name</label><br />
+  <input
+    type="text"
+    name="full_name"
+    id="full_name"
+    value="{{ request.POST.full_name }}"
+    required
+  />
+  {% if form.full_name.errors %}
+  <p style="color: red">{{ form.full_name.errors.0 }}</p>
+  {% endif %}
+  <br /><br />
+
+  <!-- Email -->
+  <label for="email">Email</label><br />
+  <input
+    type="email"
+    name="email"
+    id="email"
+    value="{{ request.POST.email }}"
+    required
+  />
+  {% if form.email.errors %}
+  <p style="color: red">{{ form.email.errors.0 }}</p>
+  {% endif %}
+  <br /><br />
+
+  <!-- Password -->
+  <label for="password1">Password</label><br />
+  <input type="password" name="password1" id="password1" required />
+  {% if form.password1.errors %}
+  <p style="color: red">{{ form.password1.errors.0 }}</p>
+  {% endif %}
+  <br /><br />
+
+  <!-- Confirm Password -->
+  <label for="password2">Confirm Password</label><br />
+  <input type="password" name="password2" id="password2" required />
+  {% if form.password2.errors %}
+  <p style="color: red">{{ form.password2.errors.0 }}</p>
+  {% endif %}
+  <br /><br />
+
+  <!-- Contact Number -->
+  <label for="contact_number">Contact Number</label><br />
+  <input
+    type="text"
+    name="contact_number"
+    id="contact_number"
+    value="{{ request.POST.contact_number }}"
+    required
+  />
+  {% if form.contact_number.errors %}
+  <p style="color: red">{{ form.contact_number.errors.0 }}</p>
+  {% endif %}
+  <br /><br />
+
+  <!-- Address -->
+  <label for="address">Address</label><br />
+  <textarea name="address" id="address" rows="3" required>
+{{ request.POST.address }}</textarea
+  >
+  {% if form.address.errors %}
+  <p style="color: red">{{ form.address.errors.0 }}</p>
+  {% endif %}
+  <br /><br />
+
+  <button type="submit">Sign Up</button>
+</form>
+
+<p>Already have an account? <a href="{% url 'login' %}">Login here</a></p>
+
+{% if messages %} {% for message in messages %}
+<p style="color: red">{{ message }}</p>
+{% endfor %} {% endif %}

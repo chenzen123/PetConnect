@@ -1,0 +1,11 @@
+{% extends 'staff/base.html' %} {% block content %}
+<h2>Delete Shelter</h2>
+<p>
+  Are you sure you want to delete <strong>{{ object.shelter_name }}</strong>?
+</p>
+<form method="POST">
+  {% csrf_token %}
+  <button type="submit">Yes, Delete</button>
+  <a href="{% url 'shelter_list' %}">Cancel</a>
+</form>
+{% endblock %}

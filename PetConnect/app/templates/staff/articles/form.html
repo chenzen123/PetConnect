@@ -1,0 +1,68 @@
+{% extends 'staff/base.html' %} {% block content %}
+<h2>{{ view.title }} Article</h2>
+<form method="POST">
+  {% csrf_token %}
+  <label>Title</label><br />
+  <input
+    type="text"
+    name="title"
+    value="{{ form.title.value|default_if_none:'' }}"
+    required
+  /><br /><br />
+
+  <label>Category</label><br />
+  <select name="category">
+    <option
+      value="care"
+      {%
+      if
+      form.category.value=""
+      ="care"
+      %}selected{%
+      endif
+      %}
+    >
+      Care
+    </option>
+    <option
+      value="training"
+      {%
+      if
+      form.category.value=""
+      ="training"
+      %}selected{%
+      endif
+      %}
+    >
+      Training
+    </option>
+    <option
+      value="vaccination"
+      {%
+      if
+      form.category.value=""
+      ="vaccination"
+      %}selected{%
+      endif
+      %}
+    >
+      Vaccination
+    </option></select
+  ><br /><br />
+
+  <label>Content</label><br />
+  <textarea name="content">{{ form.content.value|default_if_none:'' }}</textarea
+  ><br /><br />
+
+  <label>Author</label><br />
+  <input
+    type="text"
+    name="author"
+    value="{{ form.author.value|default_if_none:'' }}"
+    required
+  /><br /><br />
+
+  <button type="submit">Save</button>
+</form>
+<a href="{% url 'article_list' %}">Back to Article List</a>
+{% endblock %}

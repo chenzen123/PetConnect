@@ -1,0 +1,27 @@
+{% extends 'staff/base.html' %}
+{% block content %}
+<h2>Donation Drive</h2>
+<form method="POST">
+  {% csrf_token %}
+  <label>Title</label><br>
+  <input type="text" name="title" value="{{ form.title.value|default_if_none:'' }}" required><br><br>
+
+  <label>Description</label><br>
+  <textarea name="description">{{ form.description.value|default_if_none:'' }}</textarea><br><br>
+
+  <label>Target Amount</label><br>
+  <input type="number" name="target_amount" value="{{ form.target_amount.value|default_if_none:'' }}" required step="0.01"><br><br>
+
+  <label>Campaign</label><br>
+  <select name="campaign">
+    {% for campaign in form.fields.campaign.queryset %}
+      <option value="{{ campaign.id }}" {% if form.campaign.value == campaign.id|stringformat:"s" %}selected{% endif %}>
+        {{ campaign.title }}
+      </option>
+    {% endfor %}
+  </select><br><br>
+
+  <button type="submit">Save</button>
+</form>
+<a href="{% url 'staff_donation_list' %}">Back to Donation List</a>
+{% endblock %}

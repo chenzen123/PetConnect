@@ -1,0 +1,9 @@
+{% extends "app/base.html" %} {% block content %}
+<h2>Shelters</h2>
+
+{% for shelter in shelters %}
+<p>
+  <strong>{{ shelter.shelter_name }}</strong><br />
+  Location: {{ shelter.location }}
+</p>
+{% endfor %} {% endblock %}

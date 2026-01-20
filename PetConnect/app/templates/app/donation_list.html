@@ -1,0 +1,8 @@
+{% extends "app/base.html" %} {% block content %}
+<h2>Donation Drives</h2>
+
+{% for donation in donations %}
+<p>{{ donation.title }} - Target: ₱{{ donation.target_amount }}</p>
+{% empty %}
+<p>No donation drives available.</p>
+{% endfor %} {% endblock %}

@@ -1,0 +1,9 @@
+{% extends "app/base.html" %} {% block content %}
+<h2>Campaigns</h2>
+
+{% for campaign in campaigns %}
+<p>
+  {{ campaign.title }} |
+  <a href="{% url 'donation_list' campaign.id %}"> View Donations </a>
+</p>
+{% endfor %} {% endblock %}

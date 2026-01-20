@@ -1,0 +1,42 @@
+{% extends "staff/base.html" %} {% load static %} {% block content %}
+<h1>Staff Dashboard</h1>
+<p>Welcome, {{ request.user.full_name }} 👋</p>
+
+<div class="cards">
+  <div class="card">
+    <h3>Pets</h3>
+    <p class="count">{{ pet_count }}</p>
+    <a href="{% url 'staff_pet_list' %}">Manage Pets</a>
+  </div>
+
+  <div class="card">
+    <h3>Shelters</h3>
+    <p class="count">{{ shelter_count }}</p>
+    <a href="{% url 'staff_shelter_list' %}">Manage Shelters</a>
+  </div>
+
+  <div class="card">
+    <h3>Requests</h3>
+    <p class="count">{{ request_count }}</p>
+    <a href="{% url 'staff_request_list' %}">View Requests</a>
+  </div>
+
+  <div class="card">
+    <h3>Articles</h3>
+    <p class="count">{{ article_count }}</p>
+    <a href="{% url 'staff_article_list' %}">Manage Articles</a>
+  </div>
+
+  <div class="card">
+    <h3>Campaigns</h3>
+    <p class="count">{{ campaign_count }}</p>
+    <a href="{% url 'staff_campaign_list' %}">Manage Campaigns</a>
+  </div>
+
+  <div class="card">
+    <h3>Donations</h3>
+    <p class="count">{{ donation_count }}</p>
+    <a href="{% url 'staff_donation_list' %}">Manage Donations</a>
+  </div>
+</div>
+{% endblock %}

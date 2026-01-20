@@ -1,0 +1,37 @@
+{% extends 'staff/base.html' %} {% block content %}
+<h2>Pet List</h2>
+<a href="{% url 'staff_pet_add' %}">Add New Pet</a>
+<table border="1" cellpadding="5" cellspacing="0">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Species</th>
+      <th>Breed</th>
+      <th>Age</th>
+      <th>Gender</th>
+      <th>Status</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for pet in object_list %}
+    <tr>
+      <td>{{ pet.name }}</td>
+      <td>{{ pet.species }}</td>
+      <td>{{ pet.breed }}</td>
+      <td>{{ pet.age }}</td>
+      <td>{{ pet.gender }}</td>
+      <td>{{ pet.adoption_status }}</td>
+      <td>
+        <a href="{% url 'staff_pet_edit' pet.id %}">Edit</a> |
+        <a href="{% url 'staff_pet_delete' pet.id %}">Delete</a>
+      </td>
+    </tr>
+    {% empty %}
+    <tr>
+      <td colspan="7">No pets found.</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock content %}

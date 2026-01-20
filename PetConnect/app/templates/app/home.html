@@ -1,0 +1,47 @@
+{% extends "app/base.html" %} {% load static %} {% block content %}
+
+<h2>Available Pets</h2>
+
+<div style="display: flex; flex-wrap: wrap; gap: 20px">
+  {% for pet in pets %}
+  <div style="border: 1px solid #ccc; padding: 10px; width: 250px">
+    <!-- Pet Image -->
+    {% if pet.photo %}
+    <img
+      src="{{ pet.photo.url }}"
+      alt="{{ pet.name }}"
+      style="width: 100%; height: 200px; object-fit: cover"
+    />
+    {% else %}
+    <img src="{% static 'images/default_pet.jpeg' %}" alt="No image" />
+    {% endif %}
+
+    <h3>
+      <a href="{% url 'pet_detail' pet.id %}">{{ pet.name }}</a>
+    </h3>
+    <p>Species: {{ pet.species }}</p>
+    <p>Breed: {{ pet.breed }}</p>
+    <p>Status: {{ pet.adoption_status }}</p>
+  </div>
+  {% empty %}
+  <p>No pets available.</p>
+  {% endfor %}
+</div>
+
+<hr />
+
+<h2>Active Campaigns</h2>
+{% for campaign in campaigns %}
+<p>{{ campaign.title }}</p>
+{% empty %}
+<p>No campaigns.</p>
+{% endfor %}
+
+<hr />
+
+<h2>Pet Care Articles</h2>
+{% for article in articles %}
+<p>{{ article.title }}</p>
+{% empty %}
+<p>No articles available.</p>
+{% endfor %} {% endblock %}

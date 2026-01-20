@@ -1,0 +1,27 @@
+{% extends 'app/base.html' %} {% block content %}
+<h2>My Adoption Requests</h2>
+<table border="1" cellpadding="5" cellspacing="0">
+  <thead>
+    <tr>
+      <th>Pet</th>
+      <th>Request Date</th>
+      <th>Status</th>
+      <th>Remarks</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for request in requests %}
+    <tr>
+      <td>{{ request.pet.name }}</td>
+      <td>{{ request.request_date }}</td>
+      <td>{{ request.status }}</td>
+      <td>{{ request.remarks }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+      <td colspan="4">You have not made any requests yet.</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

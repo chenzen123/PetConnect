@@ -1,0 +1,35 @@
+{% extends 'staff/base.html' %} {% block content %}
+<h2>Shelter List</h2>
+<a href="{% url 'staff_shelter_add' %}">Add New Shelter</a>
+<table border="1" cellpadding="5" cellspacing="0">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Location</th>
+      <th>Contact</th>
+      <th>Email</th>
+      <th>Operating Hours</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for shelter in object_list %}
+    <tr>
+      <td>{{ shelter.shelter_name }}</td>
+      <td>{{ shelter.location }}</td>
+      <td>{{ shelter.contact_number }}</td>
+      <td>{{ shelter.email }}</td>
+      <td>{{ shelter.operating_hours }}</td>
+      <td>
+        <a href="{% url 'staff_shelter_edit' shelter.id %}">Edit</a> |
+        <a href="{% url 'staff_shelter_delete' shelter.id %}">Delete</a>
+      </td>
+    </tr>
+    {% empty %}
+    <tr>
+      <td colspan="6">No shelters found.</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

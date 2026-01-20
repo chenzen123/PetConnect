@@ -1,0 +1,16 @@
+{% load static %}
+<!doctype html>
+<html>
+  <head>
+    <title>Pet Adoption System</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+  </head>
+  <body>
+    <h1>Pet Connect</h1>
+
+    {% include "app/nav.html" %}
+    <hr />
+
+    {% block content %} {% endblock content%}
+  </body>
+</html>

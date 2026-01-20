@@ -1,0 +1,9 @@
+{% extends 'staff/base.html' %} {% block content %}
+<h2>Delete Campaign</h2>
+<p>Are you sure you want to delete <strong>{{ object.title }}</strong>?</p>
+<form method="POST">
+  {% csrf_token %}
+  <button type="submit">Yes, Delete</button>
+  <a href="{% url 'campaign_list' %}">Cancel</a>
+</form>
+{% endblock %}

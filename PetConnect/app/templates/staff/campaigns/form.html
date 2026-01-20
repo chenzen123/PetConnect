@@ -1,0 +1,33 @@
+{% extends 'staff/base.html' %}
+{% block content %}
+<h2>{{ view.title }} Campaign</h2>
+<form method="POST">
+  {% csrf_token %}
+  <label>Title</label><br>
+  <input type="text" name="title" value="{{ form.title.value|default_if_none:'' }}" required><br><br>
+
+  <label>Description</label><br>
+  <textarea name="description">{{ form.description.value|default_if_none:'' }}</textarea><br><br>
+
+  <label>Organizer</label><br>
+  <input type="text" name="organizer" value="{{ form.organizer.value|default_if_none:'' }}" required><br><br>
+
+  <label>Shelter</label><br>
+  <select name="shelter">
+    {% for shelter in form.fields.shelter.queryset %}
+      <option value="{{ shelter.id }}" {% if form.shelter.value == shelter.id|stringformat:"s" %}selected{% endif %}>
+        {{ shelter.shelter_name }}
+      </option>
+    {% endfor %}
+  </select><br><br>
+
+  <label>Start Date</label><br>
+  <input type="date" name="start_date" value="{{ form.start_date.value|default_if_none:'' }}"><br><br>
+
+  <label>End Date</label><br>
+  <input type="date" name="end_date" value="{{ form.end_date.value|default_if_none:'' }}"><br><br>
+
+  <button type="submit">Save</button>
+</form>
+<a href="{% url 'campaign_list' %}">Back to Campaign List</a>
+{% endblock %}

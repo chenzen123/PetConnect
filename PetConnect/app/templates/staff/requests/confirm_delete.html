@@ -1,0 +1,13 @@
+{% extends 'staff/base.html' %} {% block content %}
+<h2>Delete Request</h2>
+<p>
+  Are you sure you want to delete the request by
+  <strong>{{ object.user.full_name }}</strong> for pet
+  <strong>{{ object.pet.name }}</strong>?
+</p>
+<form method="POST">
+  {% csrf_token %}
+  <button type="submit">Yes, Delete</button>
+  <a href="{% url 'request_list' %}">Cancel</a>
+</form>
+{% endblock %}

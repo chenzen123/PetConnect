@@ -1,0 +1,33 @@
+{% extends 'staff/base.html' %} {% block content %}
+<h2>Articles</h2>
+<a href="{% url 'staff_article_add' %}">Add New Article</a>
+<table border="1" cellpadding="5" cellspacing="0">
+  <thead>
+    <tr>
+      <th>Title</th>
+      <th>Category</th>
+      <th>Author</th>
+      <th>Date Published</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for article in object_list %}
+    <tr>
+      <td>{{ article.title }}</td>
+      <td>{{ article.category }}</td>
+      <td>{{ article.author }}</td>
+      <td>{{ article.date_published }}</td>
+      <td>
+        <a href="{% url 'staff_article_edit' article.id %}">Edit</a> |
+        <a href="{% url 'staff_article_delete' article.id %}">Delete</a>
+      </td>
+    </tr>
+    {% empty %}
+    <tr>
+      <td colspan="5">No articles found.</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

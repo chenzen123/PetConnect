@@ -1,0 +1,26 @@
+{% extends 'app/base.html' %} {% block content %}
+<h2>{{ pet.name }}</h2>
+{% if pet.photo %}
+<img
+  src="{{ pet.photo.url }}"
+  alt="{{ pet.name }}"
+  style="max-width: 200px"
+/><br /><br />
+{% endif %}
+
+<p><strong>Species:</strong> {{ pet.species }}</p>
+<p><strong>Breed:</strong> {{ pet.breed }}</p>
+<p><strong>Age:</strong> {{ pet.age }}</p>
+<p><strong>Gender:</strong> {{ pet.gender }}</p>
+<p><strong>Size:</strong> {{ pet.size }}</p>
+<p><strong>Health Status:</strong> {{ pet.health_status }}</p>
+<p>
+  <strong>Vaccinated:</strong> {% if pet.vaccination_status %}Yes{% else %}No
+  {%endif %}
+</p>
+<p><strong>Description:</strong> {{ pet.description }}</p>
+<p><strong>Adoption Status:</strong> {{ pet.adoption_status }}</p>
+
+<a href="{% url 'request_create' pet.id %}">Request Adoption</a> |
+<a href="{% url 'pet_list' %}">Back to Pet List</a>
+{% endblock %}

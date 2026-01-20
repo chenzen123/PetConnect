@@ -1,0 +1,55 @@
+{% extends 'staff/base.html' %} {% block content %}
+<h2>Update Request</h2>
+<form method="POST">
+  {% csrf_token %}
+
+  <label for="id_status">Status</label><br />
+  <select name="status" id="id_status" required>
+    <option
+      value="available"
+      {%
+      if
+      form.status.value=""
+      ="available"
+      %}selected{%
+      endif
+      %}
+    >
+      Available
+    </option>
+    <option
+      value="pending"
+      {%
+      if
+      form.status.value=""
+      ="pending"
+      %}selected{%
+      endif
+      %}
+    >
+      Pending
+    </option>
+    <option
+      value="rejected"
+      {%
+      if
+      form.status.value=""
+      ="rejected"
+      %}selected{%
+      endif
+      %}
+    >
+      Rejected
+    </option></select
+  ><br /><br />
+
+  <label for="id_remarks">Remarks</label><br />
+  <textarea name="remarks" id="id_remarks">
+{{ form.remarks.value|default_if_none:'' }}</textarea
+  ><br /><br />
+
+  <button type="submit">Save Changes</button>
+</form>
+
+<a href="{% url 'request_list' %}">Back to Request List</a>
+{% endblock %}

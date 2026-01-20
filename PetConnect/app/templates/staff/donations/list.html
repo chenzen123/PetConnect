@@ -1,0 +1,31 @@
+{% extends 'staff/base.html' %} {% block content %}
+<h2>Donation Drives</h2>
+<a href="{% url 'staff_donation_add' %}">Add New Donation Drive</a>
+<table border="1" cellpadding="5" cellspacing="0">
+  <thead>
+    <tr>
+      <th>Title</th>
+      <th>Target Amount</th>
+      <th>Campaign</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for donation in object_list %}
+    <tr>
+      <td>{{ donation.title }}</td>
+      <td>{{ donation.target_amount }}</td>
+      <td>{{ donation.campaign.title }}</td>
+      <td>
+        <a href="{% url 'staff_donation_edit' donation.id %}">Edit</a> |
+        <a href="{% url 'staff_donation_delete' donation.id %}">Delete</a>
+      </td>
+    </tr>
+    {% empty %}
+    <tr>
+      <td colspan="4">No donation drives found.</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends 'app/base.html' %} {% block content %}
+<h2>
+  {% if view.object %} Request Adoption for {{ view.object.pet.name }} {% else
+  %} Request Adoption for this pet {% endif %}
+</h2>
+
+<form method="POST">
+  {% csrf_token %}
+  <label for="id_remarks">Remarks (optional)</label><br />
+  <textarea name="remarks" id="id_remarks">
+{{ form.remarks.value|default_if_none:'' }}</textarea
+  ><br /><br />
+
+  <button type="submit">Submit Request</button>
+</form>
+
+<a href="{% url 'pet_list' %}">Back to Pet List</a>
+{% endblock %}

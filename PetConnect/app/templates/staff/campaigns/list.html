@@ -1,0 +1,35 @@
+{% extends 'staff/base.html' %} {% block content %}
+<h2>Campaign List</h2>
+<a href="{% url 'staff_campaign_add' %}">Add New Campaign</a>
+<table border="1" cellpadding="5" cellspacing="0">
+  <thead>
+    <tr>
+      <th>Title</th>
+      <th>Organizer</th>
+      <th>Shelter</th>
+      <th>Start Date</th>
+      <th>End Date</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for campaign in object_list %}
+    <tr>
+      <td>{{ campaign.title }}</td>
+      <td>{{ campaign.organizer }}</td>
+      <td>{{ campaign.shelter.shelter_name }}</td>
+      <td>{{ campaign.start_date }}</td>
+      <td>{{ campaign.end_date }}</td>
+      <td>
+        <a href="{% url 'staff_campaign_edit' campaign.id %}">Edit</a> |
+        <a href="{% url 'staff_campaign_delete' campaign.id %}">Delete</a>
+      </td>
+    </tr>
+    {% empty %}
+    <tr>
+      <td colspan="6">No campaigns found.</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
